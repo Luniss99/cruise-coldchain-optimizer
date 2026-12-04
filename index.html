@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; script-src 'self';"
+  />
+  <meta
+    name="description"
+    content="Cruise Cold-Chain & Ripening Energy Optimizer — Maritime chiller load reduction, USDA Handbook 66 produce ripening kinetics, and staggered port loading schedules."
+  />
+  <title>Cruise Cold-Chain &amp; Ripening Energy Optimizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#voyage-deck">Skip to voyage optimizer</a>
+
+  <!-- Blurred Deep Maritime Fjord Backdrop -->
+  <div class="maritime-backdrop" aria-hidden="true"></div>
+
+  <!-- Water Ripple Canvas -->
+  <canvas id="fx-canvas" class="fx-overlay" aria-hidden="true"></canvas>
+
+  <!-- Floating Liquid Glass Navigation -->
+  <header class="liquid-glass-nav" role="banner">
+    <div class="glass-rim">
+      <button type="button" class="brand-lockup" data-go-page="0">
+        <span class="brand-name">CruiseColdChain</span>
+        <span class="brand-tag">MARITIME AI</span>
+      </button>
+
+      <nav class="nav-links" aria-label="Simulator views">
+        <button type="button" class="glass-link active" data-go-page="0">1. Voyage &amp; Cold Zones</button>
+        <button type="button" class="glass-link" data-go-page="1">2. Ripening &amp; Port Schedule</button>
+        <button type="button" class="glass-link" data-go-page="2">3. Thermodynamics &amp; Methodology</button>
+      </nav>
+
+      <div class="savings-badge" id="top-savings-pill" aria-live="polite">0 kWh Saved</div>
+    </div>
+  </header>
+
+  <!-- 3D Page-Turning Maritime Ledger -->
+  <main id="voyage-deck" class="book-stage">
+    <div id="voyage-sheet" class="broadsheet-sheet">
+
+      <!-- Top Header -->
+      <div class="paper-top-meta">
+        <div class="paper-brand-left">
+          <span class="square-logo" aria-hidden="true">CC<br/>AI</span>
+          <span class="pub-name">MARITIME HOTEL-LOAD &amp; COLD-CHAIN ENGINEERING</span>
+        </div>
+        <div class="paper-brand-right" id="route-status-stamp">BALTIC SEA 14-DAY ROUTE</div>
+      </div>
+
+      <div class="paper-masthead">
+        <h1 class="masthead-title">CRUISE COLD-CHAIN &amp;<br/>RIPENING ENERGY OPTIMIZER</h1>
+        <div class="dateline-strip">
+          <span id="route-dateline">HELSINKI – STOCKHOLM – TALLINN – VISBY</span>
+          <span class="pipe" aria-hidden="true">|</span>
+          <span>USDA HANDBOOK 66 KINETICS</span>
+          <span class="pipe" aria-hidden="true">|</span>
+          <span id="page-issue-label">VIEW 1 OF 3</span>
+        </div>
+      </div>
+
+      <!-- Live Energy & Carbon KPI Ledger -->
+      <div class="mw-ledger" aria-label="Voyage energy and spoilage savings">
+        <div class="mw-cell">
+          <span class="mw-label">CHILLER ENERGY SAVED</span>
+          <strong class="mw-val" id="kpi-kwh">0 kWh</strong>
+        </div>
+        <div class="mw-cell">
+          <span class="mw-label">HOTEL LOAD REDUCTION</span>
+          <strong class="mw-val" id="kpi-pct">0.0%</strong>
+        </div>
+        <div class="mw-cell">
+          <span class="mw-label">AUXILIARY CO2 AVOIDED</span>
+          <strong class="mw-val" id="kpi-co2">0 kg</strong>
+        </div>
+        <div class="mw-cell">
+          <span class="mw-label">SPOILAGE PREVENTED</span>
+          <strong class="mw-val" id="kpi-food">0 kg</strong>
+        </div>
+      </div>
+      <p class="sr-only" id="a11y-kpi-summary" aria-live="polite"></p>
+
+      <!-- =================================================================
+           VIEW 1: ROUTE PARAMETERS & 3-ZONE COLD ROOM ALLOCATION
+           ================================================================= -->
+      <section id="page-0" class="paper-page active" aria-label="View 1: Route and Cold Zones">
+        <div class="route-presets" role="group" aria-label="Select cruise route climate profile">
+          <button type="button" class="sector-pill active" data-route="baltic">Baltic Summer (18°C Air / 15°C Sea)</button>
+          <button type="button" class="sector-pill" data-route="mediterranean">Mediterranean (29°C Air / 24°C Sea)</button>
+          <button type="button" class="sector-pill" data-route="atlantic">Transatlantic Crossing (21°C Air / 17°C Sea)</button>
+        </div>
+
+        <div class="newspaper-columns">
+          <div class="col-lead">
+            <h2 class="lead-headline">CHILLER ELECTRICAL LOAD: UNIFORM vs. AI-ZONED</h2>
+            <p class="lead-subhead">DAILY AUXILIARY COMPRESSOR DEMAND ACROSS VOYAGE DAYS (KWH / DAY)</p>
+
+            <div class="canvas-stage">
+              <canvas id="energy-canvas" width="760" height="330" aria-label="Chart comparing daily baseline uniform cooling kWh against AI ripening-scheduled cooling kWh"></canvas>
+              <div class="canvas-hud">
+                <div>
+                  <span class="hud-label">BASELINE UNIFORM (2°C)</span>
+                  <strong class="hud-value warn-text" id="hud-base-kwh">0 kWh</strong>
+                </div>
+                <div>
+                  <span class="hud-label">AI ZONED + STAGGERED</span>
+                  <strong class="hud-value" id="hud-opt-kwh">0 kWh</strong>
+                </div>
+                <div>
+                  <span class="hud-label">AVG CHILLER COP</span>
+                  <strong class="hud-value" id="hud-cop">2.85</strong>
+                </div>
+              </div>
+            </div>
+
+            <p class="lead-body" id="voyage-verdict" aria-live="polite"></p>
+
+            <!-- 3 Shipboard Cold-Storage Zones -->
+            <div class="zones-grid" aria-label="Shipboard cold-room temperature zones">
+              <div class="zone-box">
+                <span class="zone-tag">ZONE A · 1.0°C (HIGH-RESPIRATION)</span>
+                <h3 class="zone-title">Leafy Greens &amp; Berries</h3>
+                <p class="zone-copy" id="zone-a-desc"></p>
+              </div>
+              <div class="zone-box">
+                <span class="zone-tag">ZONE B · 6.5°C (MODERATE CHILL)</span>
+                <h3 class="zone-title">Hass Avocados &amp; Citrus</h3>
+                <p class="zone-copy" id="zone-b-desc"></p>
+              </div>
+              <div class="zone-box">
+                <span class="zone-tag">ZONE C · 12.5°C (CHILL-SENSITIVE)</span>
+                <h3 class="zone-title">Bananas &amp; Vine Tomatoes</h3>
+                <p class="zone-copy" id="zone-c-desc"></p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-additional" aria-label="Voyage simulation controls">
+            <h2 class="additional-heading">VOYAGE<br/>PARAMETERS</h2>
+
+            <div class="physics-controls">
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="slider-days">Voyage Duration</label>
+                  <span class="val-readout" id="val-days">14 Days</span>
+                </div>
+                <input type="range" id="slider-days" min="7" max="21" step="1" value="14" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="slider-air">Mean Port &amp; Deck Air Temp</label>
+                  <span class="val-readout" id="val-air">18°C</span>
+                </div>
+                <input type="range" id="slider-air" min="8" max="36" step="1" value="18" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="slider-sea">Seawater Condenser Temp</label>
+                  <span class="val-readout" id="val-sea">15°C</span>
+                </div>
+                <input type="range" id="slider-sea" min="4" max="30" step="1" value="15" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="slider-pax">Passenger &amp; Crew Load</label>
+                  <span class="val-readout" id="val-pax">3,200 Pax</span>
+                </div>
+                <input type="range" id="slider-pax" min="1500" max="6000" step="100" value="3200" />
+              </div>
+
+              <label class="switch-row">
+                <input type="checkbox" id="toggle-midport" checked />
+                <span>Enable Mid-Voyage Port Replenishment</span>
+              </label>
+
+              <button type="button" id="reset-voyage-btn" class="paper-btn">Reset Default Route</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="page-footer-nav">
+          <span class="progress-text">FUEL-EU MARITIME HOTEL-LOAD MODEL</span>
+          <button type="button" class="turn-corner-btn" data-go-page="1">
+            Turn to View 2: Ripening &amp; Port Schedule
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 2: PRODUCE RIPENING CURVES & PORT LOADING MANIFEST
+           ================================================================= -->
+      <section id="page-1" class="paper-page" aria-label="View 2: Ripening Kinetics and Port Schedule" hidden>
+        <div class="newspaper-columns">
+          <div class="col-lead">
+            <h2 class="lead-headline">PORT LOADING &amp; RIPENING SCHEDULE</h2>
+            <p class="lead-subhead">MATCHING PRODUCE ARRIVAL RIPENESS TO GALLEY CONSUMPTION DAY</p>
+
+            <div class="manifest-table-wrap">
+              <table class="manifest-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Produce Batch</th>
+                    <th scope="col">Zone Temp</th>
+                    <th scope="col">Load Port</th>
+                    <th scope="col">Galley Day</th>
+                    <th scope="col">Ripeness at Use</th>
+                    <th scope="col">Energy Saved</th>
+                  </tr>
+                </thead>
+                <tbody id="manifest-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="col-additional" aria-label="Batch ripening inspector">
+            <h2 class="additional-heading">RIPENING<br/>INSPECTOR</h2>
+            <label for="produce-select" class="slider-head">Inspect Produce Kinetics:</label>
+            <select id="produce-select" class="select-field"></select>
+
+            <div id="inspector-card" class="inspector-box"></div>
+          </aside>
+        </div>
+
+        <div class="page-footer-nav">
+          <button type="button" class="turn-corner-btn" data-go-page="0">Back to View 1: Energy Overview</button>
+          <button type="button" class="turn-corner-btn" data-go-page="2">Turn to View 3: Thermodynamics</button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VIEW 3: THERMODYNAMICS, CITATIONS & ACADEMIC DISCLAIMER
+           ================================================================= -->
+      <section id="page-2" class="paper-page" aria-label="View 3: Thermodynamics and Citations" hidden>
+        <div class="newspaper-columns">
+          <div class="col-lead">
+            <h2 class="lead-headline">THERMODYNAMIC &amp; BIOLOGICAL MODEL</h2>
+            <p class="lead-subhead">GOVERNING EQUATIONS FOR SHIPBOARD CHILLER OPTIMIZATION</p>
+
+            <div class="formula-block">
+              <h3>1. Total Cold-Room Thermal Load (Q_total)</h3>
+              <p class="formula-code">Q_total(t) = U·A·(T_amb(t) - T_zone) + m · q_resp(T_ref) · Q10^((T_zone - T_ref)/10)</p>
+              <p class="lead-body">
+                Holding chill-tolerant produce at 6.5°C or 12.5°C instead of a blanket 2.0°C reduces the hull thermal gradient (T_amb - T_zone) and cuts initial port pull-down cooling energy.
+              </p>
+            </div>
+
+            <div class="formula-block">
+              <h3>2. Marine Chiller Coefficient of Performance (COP)</h3>
+              <p class="formula-code">COP(T_zone, T_sea) = η_II · (T_evap / (T_cond - T_evap))</p>
+              <p class="lead-body">
+                Raising evaporator saturation temperature from −3°C (for a 2°C hold) to +7.5°C (for a 12.5°C hold) lifts marine screw-chiller COP by ~28%, directly lowering auxiliary generator fuel burn.
+              </p>
+            </div>
+
+            <div class="formula-block">
+              <h3>3. Chilling Injury &amp; Q10 Shelf-Life Decay</h3>
+              <p class="lead-body">
+                Tropical and subtropical produce (bananas, vine tomatoes) suffer membrane chilling injury below 8–13°C, causing 15–35% galley spoilage. Zone C prevents chilling injury while mid-voyage port loading avoids multi-week cold-room holding.
+              </p>
+            </div>
+          </div>
+
+          <aside class="col-additional">
+            <h2 class="additional-heading">DATA &amp;<br/>COMPLIANCE</h2>
+            <p class="side-body">
+              <strong>Thermophysical Data:</strong> Storage temperatures, Q10 coefficients, and respiration heat rates (W/tonne) are parameterized from <em>USDA Agricultural Handbook No. 66</em> (The Commercial Storage of Fruits, Vegetables, and Florist and Nursery Stocks).
+            </p>
+            <p class="side-body">
+              <strong>Maritime Emissions Factor:</strong> Auxiliary electricity emissions use 0.54 kg CO2/kWh per the <em>IMO Fourth Greenhouse Gas Study</em> for marine dual-fuel/MGO auxiliary engines.
+            </p>
+            <p class="side-body">
+              <strong>GDPR &amp; Academic Notice:</strong> Zero cookies, zero personal data collection, and zero external API charges. Simulation figures represent engineering estimates for academic portfolio demonstration.
+            </p>
+          </aside>
+        </div>
+
+        <div class="page-footer-nav">
+          <button type="button" class="turn-corner-btn" data-go-page="1">Back to View 2: Loading Schedule</button>
+          <button type="button" class="turn-corner-btn" data-go-page="0">Return to View 1</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Floating Bottom Liquid Glass Dock -->
+  <div class="floating-glass-dock" role="region" aria-label="Simulator view navigation">
+    <button type="button" id="dock-prev-btn" class="dock-btn">Prev View</button>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <span class="dock-readout" id="dock-page-pill">VIEW 1 / 3</span>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <span class="dock-readout" id="dock-kwh-pill">0 kWh</span>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button type="button" id="dock-next-btn" class="dock-btn">Next View</button>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
